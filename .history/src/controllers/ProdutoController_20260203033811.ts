@@ -1,0 +1,2 @@
+import type { Request, Response } from "express";
+import type ProdutoService from "../services/ProdutoService.js"; 

@@ -1,0 +1,40 @@
+import type { Request, Response } from "express";
+import type CategoriaService from "../services/CategoriaService.js";
+
+export default class CategoriaController {
+  private categoriaService: CategoriaService;
+
+  constructor(categoriaService: CategoriaService) {
+    this.categoriaService = categoriaService;
+  }
+
+  public async findAll(req: Request, res: Response) {
+    const categorias = await this.categoriaService.findAll();
+    res.status(200).json(categorias);
+  }
+
+  public async findById(req: Request, res: Response) {
+    const { id } = req.params;
+    const categoria = await this.categoriaService.findById(id as string);
+    res.status(200).json(categoria);
+  }
+
+  public async create(req: Request, res: Response) {
+    const body = req.body;
+    const categoria = await this.categoriaService.create(body);
+    res.status(201).json(categoria);
+  }
+
+  public async update(req: Request, res: Response) {
+    const { id } = req.params;
+    const body = req.body;
+    const categoria = await this.categoriaService.update(id as string, body);
+    res.status(200).json(categoria);
+  }
+
+  public async delete(req: Request, res: Response) {
+    const { id } = req.params;
+    await this.categoriaService.delete(id as string);
+    res.status(204).json({ status: "Categoria deletada" });
+  }
+}

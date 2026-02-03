@@ -1,0 +1,39 @@
+import type {
+  ErrorRequestHandler,
+  Request,
+  Response,
+  NextFunction,
+} from "express";
+
+import { AppError } from "../errors/AppError.js";
+
+const logger = winston.createLogger({
+  level: "error",
+  format: winston.format.json(),
+  transports: [
+    new winston.transports.File({ filename: "./logs/log-error.log" }),
+  ],
+});
+
+const errorHandler: ErrorRequestHandler = (
+  err: Error,
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  logger.error(`${err.message} - ${req.path} - ${req.ip}`);
+
+  if (err instanceof AppError) {
+    return res.status(err.statusCode).json({
+      error: `${err.name} -- MID ERROR`,
+      message: err.message,
+    });
+  }
+
+  return res.status(500).json({
+    error: "Erro interno",
+    message: "Ocorreu um erro interno em nossa aplicação",
+  });
+};
+
+export default errorHandler;

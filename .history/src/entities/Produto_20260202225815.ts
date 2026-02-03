@@ -1,0 +1,1 @@
+import { Column, Entity, Prim } from "typeorm";

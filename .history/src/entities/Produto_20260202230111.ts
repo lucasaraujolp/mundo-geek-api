@@ -1,0 +1,9 @@
+import { Column, Entity, PrimaryColumn, CreateDateColumn, UpdateDateColumn, ManyToMany, JoinColumn, PrimaryGeneratedColumn } from "typeorm";
+
+import Categoria from "./Categoria.js";
+
+@Entity("produto")
+export default class Produto {
+
+    @PrimaryGeneratedColumn("uuid")
+    id!: string;    
