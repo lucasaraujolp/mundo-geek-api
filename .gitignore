@@ -57,3 +57,8 @@ docker-compose.override.yml
 .docker/
 docker-compose.override.yml
 docker-compose.override.env
+
+# Editor / IDE
+.history/
+.vscode/
+.idea/
